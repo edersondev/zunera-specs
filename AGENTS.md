@@ -32,6 +32,8 @@ and implementation order, read [specs/024-manage-card-purchases/plan.md](specs/0
   e2e/<feature>.spec.js` (Playwright; build first because CI mode uses the
   preview server), and `npm run lint` from `../zunera-frontend/`. Playwright
   browsers are already installed locally.
+- Before creating a frontend tag, follow the release-tag workflow in
+  `../zunera-frontend/AGENTS.md`.
 - For every feature: specify, plan, and implement backend first; frontend follows
   only after backend API contract, authorization, validation, and tests are done.
 - Feature branches use identical names in specs, backend, and frontend. Before
