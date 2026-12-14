@@ -40,7 +40,7 @@ The rules apply before existing auth and mutation behavior. Existing endpoint pa
 | Authenticated state-changing request with no valid CSRF context | Existing `419` contract; no mutation |
 | Authenticated request from disallowed origin | `403` or equivalent explicit rejection; no mutation |
 
-Unknown Host rejection uses `400` or a gateway-level equivalent and does not redirect to the attacker-supplied host. Same-origin Fetch Metadata may form part of valid CSRF context under the existing framework; tests must exercise a truly invalid context, not only omit a token in a simulated unit request. CORS remains restricted to explicit local development origins where needed; no public wildcard credential rule is added.
+Unknown Host rejection uses `400` or a gateway-level equivalent and does not redirect to the attacker-supplied host. Stateful API mutations require a valid CSRF token even when Fetch Metadata says the request is same-origin; a missing or invalid token returns `419` without mutation. CORS remains restricted to explicit local development origins where needed; no public wildcard credential rule is added.
 
 ## Cookie and Link Rules
 

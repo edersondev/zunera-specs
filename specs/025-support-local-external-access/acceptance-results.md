@@ -8,8 +8,8 @@
 
 ## Automated verification (2026-12-14)
 
-- Backend: 1,445 tests passed, 61,743 assertions; Pint passed. The focused access-origin contract passed with 76 assertions after adding ten independent frozen-clock crash-expiry cycles.
-- Frontend: 177 Vitest files and 685 tests passed; `npm run lint` passed with three skip warnings for gateway-only cases; `npm run build` passed. Vite development and preview proxies returned 401 for unauthenticated API session requests and 204 for CSRF bootstrap while preserving their respective `localhost:5173` and `localhost:4173` Hosts.
+- Backend: 1,446 tests passed, 61,779 assertions after the tunnel cleanup review fix; Pint passed. The focused access-origin contract passed with 76 assertions after adding ten independent frozen-clock crash-expiry cycles.
+- Frontend: 177 Vitest files and 690 tests passed after the auth recovery review fixes; `npm run lint` passed with three skip warnings for gateway-only cases; `npm run build` passed. Vite development and preview proxies returned 401 for unauthenticated API session requests and 204 for CSRF bootstrap while preserving their respective `localhost:5173` and `localhost:4173` Hosts.
 - Built gateway browser suites: 18/18 passed. Ten consecutive local HTTP runs completed registration, activation, sign-in, protected dashboard read, authorized profile change, sign-out, denied unauthorized profile change, and re-entry confirming the original name. The local lease was cleared after the simulated public suite, so these runs had no active public origin.
 - One simulated public-host browser run completed registration, activation from a Mailpit link, sign-in, protected profile change, sign-out, password recovery from a Mailpit link, and sign-in again with the same built artifact. Browser API and CSRF paths stayed under `https://simulated.ngrok-free.app`; Node relayed them to the live gateway listener at port 8002. A simulated rotation rejected the old host's API with HTTP 400 while local access returned HTTP 200. This relay does not prove actual public TLS, second-device reachability, or real ngrok behavior.
 - Host, forwarded-header, Origin/Referer, secure host-only cookie, queued-link, and paginator contract tests passed. A real same-origin browser PATCH with an invalid CSRF token returned 419 and left the profile unchanged. Laravel's default same-origin request-forgery shortcut had initially allowed that PATCH; `RequireCsrfToken` now requires token comparison on stateful API requests.
@@ -39,3 +39,4 @@
 | SC-007 | Partially proved: 10/10 independent frozen-clock stops denied the former public origin at 60 seconds and kept the local listener permitted; one live gateway 61-second expiry passed. Protected local action during each simulated stop remains unmeasured. |
 
 The existing auth performance script only prints its release profile and does not time requests. A numeric before/after p95 comparison against the plan's 10% limit is unavailable.
+T022 and T041 remain open for that measurement. T042 remains open for second-device activation and recovery links; the user's second-device sign-in, dashboard, profile edit, and sign-out were successful.
