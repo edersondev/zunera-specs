@@ -1,6 +1,6 @@
 <!-- SPECKIT START -->
 For additional context about technologies, project structure, shell commands,
-and implementation order, read [specs/024-manage-card-purchases/plan.md](specs/024-manage-card-purchases/plan.md).
+and implementation order, read [specs/025-support-local-external-access/plan.md](specs/025-support-local-external-access/plan.md).
 <!-- SPECKIT END -->
 
 ## Zunera Workspace Layout
